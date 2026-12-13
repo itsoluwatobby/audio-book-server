@@ -16,6 +16,8 @@ const {
   contactUsRoutes,
   bookRoutes,
   googleFormRoutes,
+  stockpileRoutes,
+  mailRoutes,
 } = require('./routes');
 const { errorHandler } = require('./middleware/errorHandler');
 const routeNotFound = require('./middleware/routeNotFound');
@@ -23,6 +25,7 @@ const { RequestRateLimiter } = require('./middleware/rateLimiter.js');
 const { getIpAddress } = require('./middleware/getIpAddress.js');
 const { responseBody } = require('./utils/responseBody');
 const { appConfigServices } = require('./service');
+const { startStockpileExpirationJob } = require('./jobs/stockpileExpiration.job');
 
 DBConnection();
 
@@ -70,6 +73,8 @@ app.use('/api/v1/comments', commentRoutes);
 app.use('/api/v1/contactUs', contactUsRoutes);
 app.use('/api/v1/books', bookRoutes);
 app.use('/api/v1/sheet', googleFormRoutes);
+app.use('/api/v1/stockpile', stockpileRoutes);
+app.use('/api/v1/mail', mailRoutes);
 
 app.all('*', routeNotFound);
 app.use(errorHandler);
@@ -78,6 +83,7 @@ mongoose.connection.once('open', () => {
   server.listen(config.PORT, () => {
     console.log(`Server running on PORT - ${config.PORT}`);
     appConfigServices.initiateSetup();
+    startStockpileExpirationJob();
   });
 });
 

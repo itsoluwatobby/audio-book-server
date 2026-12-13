@@ -13,4 +13,8 @@ module.exports = {
   appId: process.env.appId,
   googleSheetBaseURL: process.env.GOOGLE_SHEET,
   AdminDeviceIds: process.env.ADMIN_DEVICE_IDS?.split(','),
+  RESEND_API_KEY: process.env.RESEND_API_KEY,
+  MAIL_FROM: process.env.MAIL_FROM,
+  ADMIN_API_KEY: process.env.ADMIN_API_KEY,
+  FIREBASE_SERVICE_ACCOUNT_KEY: process.env.FIREBASE_SERVICE_ACCOUNT_KEY,
 };

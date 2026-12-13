@@ -6,6 +6,8 @@ const contactUsRoutes = require('./contactUs.routes');
 const commentRoutes = require('./comments.routes');
 const bookRoutes = require('./book.routes');
 const googleFormRoutes = require('./googleForm.routes');
+const stockpileRoutes = require('./stockpile.routes');
+const mailRoutes = require('./mail.routes');
 
 module.exports = {
   chapterRoutes,
@@ -16,4 +18,6 @@ module.exports = {
   commentRoutes,
   bookRoutes,
   googleFormRoutes,
+  stockpileRoutes,
+  mailRoutes,
 };

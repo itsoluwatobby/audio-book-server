@@ -6,6 +6,8 @@ const commentServices = require('./comment.services');
 const contactUsServices = require('./contactUs.services');
 const bookServices = require('./book.service');
 const googleFormServices = require('./googleForm.services');
+const mailServices = require('./mail.services');
+const stockpileServices = require('./stockpile.services');
 
 module.exports = {
   chapterServices,
@@ -16,4 +18,6 @@ module.exports = {
   contactUsServices,
   bookServices,
   googleFormServices,
+  mailServices,
+  stockpileServices,
 };

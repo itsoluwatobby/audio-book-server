@@ -6,6 +6,8 @@ const commentControllers = require('./comment.controllers');
 const contactUsController = require('./contactUs.controller');
 const bookController = require('./book.controller');
 const googleFormController = require('./googleForm.controller');
+const stockpileController = require('./stockpile.controller');
+const mailController = require('./mail.controller');
 
 module.exports = {
   audioController,
@@ -16,4 +18,6 @@ module.exports = {
   contactUsController,
   bookController,
   googleFormController,
+  stockpileController,
+  mailController,
 };
